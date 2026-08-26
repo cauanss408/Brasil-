@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coleção Brasil em Evidência — E-books Investigativos</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body { font-family: 'Inter', sans-serif; background: #0d1824; color: #f0ece2; }
+
+  /* PROMO BAR */
+  .promo-bar {
+    background: #8b2635;
+    color: #fff;
+    text-align: center;
+    padding: 12px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+  }
+  .promo-bar strong { color: #ffd899; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(160deg, #0d1824 0%, #16233b 60%, #1a1a1a 100%);
+    padding: 60px 24px 50px;
+    text-align: center;
+    border-bottom: 1px solid rgba(184,134,59,0.3);
+  }
+  .hero-badge {
+    display: inline-block;
+    background: #b8863b;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 46px);
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1.2;
+    margin-bottom: 18px;
+  }
+  .hero h1 span { color: #b8863b; }
+  .hero p {
+    font-size: 16px;
+    color: #c8c2b0;
+    max-width: 560px;
+    margin: 0 auto 32px;
+    line-height: 1.7;
+  }
+  .hero-cta {
+    display: inline-block;
+    background: #b8863b;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 14px 36px;
+    border-radius: 6px;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+  }
+  .hero-cta:hover { background: #d4a04a; }
+
+  /* SECTION */
+  .section { padding: 56px 24px; max-width: 780px; margin: 0 auto; }
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #b8863b;
+    margin-bottom: 10px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 3.5vw, 32px);
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 16px;
+    line-height: 1.3;
+  }
+  .section-sub { font-size: 15px; color: #b0a99a; line-height: 1.7; margin-bottom: 32px; }
+
+  .divider { border: none; border-top: 1px solid rgba(184,134,59,0.2); margin: 0 24px; }
+
+  /* EBOOK CARDS */
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 580px) { .cards { grid-template-columns: 1fr; } }
+
+  .ebook-card {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: #16233b;
+    display: flex;
+    flex-direction: column;
+  }
+  .card-top { padding: 28px 24px 20px; flex: 1; }
+  .card-tag {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #b8863b;
+    margin-bottom: 12px;
+  }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+  .card-subtitle {
+    font-size: 13px;
+    color: #9a9082;
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+  .card-topics { list-style: none; padding: 0; }
+  .card-topics li {
+    font-size: 13px;
+    color: #c8c2b0;
+    padding: 5px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .card-topics li:last-child { border-bottom: none; }
+  .card-topics li::before { content: '→'; color: #b8863b; flex-shrink: 0; font-size: 12px; margin-top: 1px; }
+
+  .card-bottom {
+    padding: 20px 24px;
+    background: rgba(0,0,0,0.25);
+    border-top: 1px solid rgba(255,255,255,0.07);
+  }
+  .price-old {
+    font-size: 12px;
+    color: #7a7060;
+    text-decoration: line-through;
+    margin-bottom: 2px;
+  }
+  .price-new {
+    font-size: 26px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 4px;
+  }
+  .price-new span { font-size: 14px; font-weight: 400; color: #9a9082; }
+  .price-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+  }
+  /* VERMELHO = Bolsonaro */
+  .price-tag-red { background: rgba(139,38,53,0.35); color: #f4a0a0; border: 1px solid rgba(139,38,53,0.5); }
+  /* VERDE = Lula */
+  .price-tag-green { background: rgba(47,93,80,0.35); color: #6fcfaa; border: 1px solid rgba(47,93,80,0.5); }
+
+  .btn-buy {
+    display: block;
+    text-align: center;
+    padding: 13px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    letter-spacing: 0.3px;
+  }
+  /* VERMELHO para Bolsonaro */
+  .btn-red { background: #8b2635; color: #fff; }
+  .btn-red:hover { background: #a33040; }
+  /* VERDE para Lula */
+  .btn-green { background: #2f5d50; color: #fff; }
+  .btn-green:hover { background: #3a7362; }
+
+  .btn-sub { font-size: 11px; color: #6a6055; text-align: center; margin-top: 8px; }
+
+  /* COMBO */
+  .combo-box {
+    background: linear-gradient(135deg, #16233b 0%, #1d2e40 100%);
+    border: 1px solid #b8863b;
+    border-radius: 12px;
+    padding: 32px 28px;
+    text-align: center;
+  }
+  .combo-badge {
+    display: inline-block;
+    background: #b8863b;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 5px 16px;
+    border-radius: 20px;
+    margin-bottom: 18px;
+  }
+  .combo-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 10px;
+  }
+  .combo-desc { font-size: 14px; color: #a09080; line-height: 1.6; margin-bottom: 24px; max-width: 440px; margin-left: auto; margin-right: auto; }
+  .combo-old { font-size: 13px; color: #6a6055; text-decoration: line-through; margin-bottom: 4px; }
+  .combo-new { font-size: 32px; font-weight: 700; color: #b8863b; margin-bottom: 8px; }
+  .combo-new small { font-size: 14px; color: #9a9082; font-weight: 400; }
+  .combo-saving {
+    display: inline-block;
+    background: rgba(47,93,80,0.35);
+    color: #6fcfaa;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(47,93,80,0.5);
+  }
+  .combo-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 480px) { .combo-btns { grid-template-columns: 1fr; } }
+  .combo-btns a {
+    display: block;
+    text-align: center;
+    padding: 12px 8px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .combo-btns .b-red { background: #8b2635; color: #fff; }
+  .combo-btns .b-green { background: #2f5d50; color: #fff; }
+
+  /* WHY */
+  .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .why-item {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 20px 18px;
+  }
+  .why-icon { font-size: 22px; color: #b8863b; margin-bottom: 10px; }
+  .why-title { font-size: 14px; font-weight: 600; color: #ffffff; margin-bottom: 6px; }
+  .why-text { font-size: 13px; color: #8a8070; line-height: 1.5; }
+
+  /* GUARANTEE */
+  .guarantee {
+    background: rgba(47,93,80,0.12);
+    border: 1px solid rgba(47,93,80,0.3);
+    border-radius: 10px;
+    padding: 24px 22px;
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+  }
+  .g-icon { font-size: 28px; color: #4caf7d; flex-shrink: 0; }
+  .g-title { font-size: 16px; font-weight: 600; color: #ffffff; margin-bottom: 6px; }
+  .g-text { font-size: 13px; color: #8a8070; line-height: 1.6; }
+
+  /* FAQ */
+  .faq-item { border-bottom: 1px solid rgba(255,255,255,0.08); padding: 18px 0; }
+  .faq-q { font-size: 15px; font-weight: 600; color: #e8e2d4; margin-bottom: 8px; }
+  .faq-a { font-size: 14px; color: #8a8070; line-height: 1.6; }
+
+  /* CTA FINAL */
+  .cta-final {
+    background: #16233b;
+    border-top: 1px solid rgba(184,134,59,0.25);
+    border-bottom: 1px solid rgba(184,134,59,0.25);
+    padding: 56px 24px;
+    text-align: center;
+  }
+  .cta-final-inner { max-width: 560px; margin: 0 auto; }
+  .cta-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 2.5px;
+    text-transform: uppercase; color: #b8863b; margin-bottom: 14px;
+  }
+  .cta-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 3.5vw, 30px);
+    font-weight: 700; color: #fff; margin-bottom: 10px;
+  }
+  .cta-sub { font-size: 14px; color: #8a8070; margin-bottom: 28px; line-height: 1.6; }
+  .cta-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .cta-btns a {
+    padding: 14px 28px; border-radius: 6px; font-size: 14px;
+    font-weight: 600; text-decoration: none; color: #fff;
+  }
+  .cta-btns .b-red { background: #8b2635; }
+  .cta-btns .b-green { background: #2f5d50; }
+  .cta-note { font-size: 11px; color: #4a4438; margin-top: 14px; }
+
+  /* FOOTER */
+  .footer {
+    background: #0a1018;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 36px 24px;
+    text-align: center;
+  }
+  .footer p { font-size: 12px; color: #4a4438; line-height: 1.8; max-width: 500px; margin: 0 auto; }
+  .footer strong { color: #6a6052; }
+</style>
+</head>
+<body>
+
+<!-- BARRA PROMO -->
+<div class="promo-bar">
+  🔥 <strong>OFERTA POR TEMPO LIMITADO</strong> — Preço original R$ 49,90. Hoje por apenas <strong>R$ 19,99</strong> cada e-book.
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">Coleção Brasil em Evidência · Edição 2026</div>
+  <h1>A verdade sobre o poder<br><span>que a maioria não conta</span></h1>
+  <p>Dois e-books investigativos, baseados em decisões judiciais, dados oficiais e jornalismo verificado. Conheça os fatos dos dois lados. Tire suas próprias conclusões.</p>
+  <a class="hero-cta" href="#ebooks">Ver os e-books ↓</a>
+</div>
+
+<!-- EBOOKS -->
+<div class="section" id="ebooks">
+  <div class="section-label">Os e-books</div>
+  <div class="section-title">Escolha o seu — ou leve os dois</div>
+  <div class="section-sub">Cada e-book tem cerca de 23 páginas, design profissional, glossário jurídico e diferencia claramente acusação, investigação e condenação.</div>
+
+  <div class="cards">
+
+    <!-- CARD BOLSONARO — VERMELHO -->
+    <div class="ebook-card">
+      <div class="card-top">
+        <div class="card-tag">E-book 1 · Investigação</div>
+        <div class="card-title">O Dossiê Bolsonaro</div>
+        <div class="card-subtitle">Joias, CPI, cartões corporativos e os bastidores de um governo investigado (2019–2022)</div>
+        <ul class="card-topics">
+          <li>O caso das joias sauditas</li>
+          <li>A CPI da Covid-19</li>
+          <li>O caso Covaxin</li>
+          <li>Cartões corporativos</li>
+          <li>O orçamento secreto</li>
+          <li>Rachadinha e fake news</li>
+          <li>+ Realizações dos governos Lula</li>
+        </ul>
+      </div>
+      <div class="card-bottom">
+        <div class="price-old">De R$ 49,90</div>
+        <div class="price-new">R$ 19,99 <span>à vista</span></div>
+        <div class="price-tag price-tag-red">60% OFF · oferta limitada</div>
+        <a class="btn-buy btn-red" href="https://pay.kiwify.com.br/7mGVTH5" target="_blank">
+          Comprar agora — R$ 19,99
+        </a>
+        <div class="btn-sub">Acesso imediato após o pagamento</div>
+      </div>
+    </div>
+
+    <!-- CARD LULA — VERDE -->
+    <div class="ebook-card">
+      <div class="card-top">
+        <div class="card-tag">E-book 2 · Investigação</div>
+        <div class="card-title">Lula, o PT e o Brasil Dividido</div>
+        <div class="card-subtitle">Mensalão, Lava Jato, anulações e bastidores — e o que o governo Bolsonaro entregou</div>
+        <ul class="card-topics">
+          <li>O Mensalão (Ação Penal 470)</li>
+          <li>Lava Jato e o esquema na Petrobras</li>
+          <li>O caso do tríplex do Guarujá</li>
+          <li>Sítio de Atibaia e outros processos</li>
+          <li>Anulações e arquivamentos</li>
+          <li>Linha do tempo completa</li>
+          <li>+ Realizações do governo Bolsonaro</li>
+        </ul>
+      </div>
+      <div class="card-bottom">
+        <div class="price-old">De R$ 49,90</div>
+        <div class="price-new">R$ 19,99 <span>à vista</span></div>
+        <div class="price-tag price-tag-green">60% OFF · oferta limitada</div>
+        <a class="btn-buy btn-green" href="https://pay.kiwify.com.br/sqToQjX" target="_blank">
+          Comprar agora — R$ 19,99
+        </a>
+        <div class="btn-sub">Acesso imediato após o pagamento</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- COMBO -->
+<div class="section">
+  <div class="section-label">Melhor opção</div>
+  <div class="combo-box">
+    <div class="combo-badge">🎁 Combo — os dois e-books</div>
+    <div class="combo-title">Brasil Dividido: os dois lados</div>
+    <div class="combo-desc">Compare os dois lados da polarização brasileira com base em fatos, não em opinião. Compre os dois e-books e leve a coleção completa.</div>
+    <div class="combo-old">Separados: R$ 99,80</div>
+    <div class="combo-new">2× R$ 19,99 <small>cada</small></div>
+    <br>
+    <div class="combo-saving">Você economiza R$ 59,82 comprando agora</div>
+    <div class="combo-btns">
+      <a class="b-red" href="https://pay.kiwify.com.br/7mGVTH5" target="_blank">
+        → E-book Bolsonaro
+      </a>
+      <a class="b-green" href="https://pay.kiwify.com.br/sqToQjX" target="_blank">
+        → E-book Lula / PT
+      </a>
+    </div>
+    <div class="btn-sub" style="margin-top:14px;">Clique em cada botão para comprar individualmente · Acesso imediato</div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- POR QUE COMPRAR -->
+<div class="section">
+  <div class="section-label">Por que este material</div>
+  <div class="section-title">O que você vai encontrar</div>
+  <div class="why-grid">
+    <div class="why-item">
+      <div class="why-icon">⚖️</div>
+      <div class="why-title">Decisões judiciais reais</div>
+      <div class="why-text">Cada caso cita STF, TCU, PGR e tribunais. Não é opinião — é documento.</div>
+    </div>
+    <div class="why-item">
+      <div class="why-icon">📊</div>
+      <div class="why-title">Dados do IBGE e governo</div>
+      <div class="why-text">Emprego, pobreza, PIB e programas sociais com fonte identificada.</div>
+    </div>
+    <div class="why-item">
+      <div class="why-icon">🔍</div>
+      <div class="why-title">Acusação ≠ condenação</div>
+      <div class="why-text">Glossário jurídico diferenciando investigação, indiciamento e arquivamento.</div>
+    </div>
+    <div class="why-item">
+      <div class="why-icon">👁️</div>
+      <div class="why-title">Os dois lados</div>
+      <div class="why-text">Cada e-book apresenta o outro lado: realizações e críticas de ambos os governos.</div>
+    </div>
+    <div class="why-item">
+      <div class="why-icon">📱</div>
+      <div class="why-title">Design profissional</div>
+      <div class="why-text">Layout moderno, tabelas e boxes de destaque. Leitura fácil em qualquer dispositivo.</div>
+    </div>
+    <div class="why-item">
+      <div class="why-icon">⚡</div>
+      <div class="why-title">Acesso imediato</div>
+      <div class="why-text">Após o pagamento você recebe o arquivo na hora. Sem espera.</div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- GARANTIA -->
+<div class="section">
+  <div class="guarantee">
+    <div class="g-icon">🛡️</div>
+    <div>
+      <div class="g-title">Garantia de 7 dias</div>
+      <div class="g-text">Se por qualquer motivo o e-book não te atender, a Kiwify garante o reembolso completo em até 7 dias após a compra. Sem burocracia, sem perguntas. Você não tem nada a perder.</div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- FAQ -->
+<div class="section">
+  <div class="section-label">Dúvidas frequentes</div>
+  <div class="section-title">Perguntas e respostas</div>
+  <div class="faq-item">
+    <div class="faq-q">Como recebo o e-book após a compra?</div>
+    <div class="faq-a">Imediatamente após a confirmação do pagamento, você recebe o arquivo pela plataforma Kiwify, por e-mail e na área do membro. Basta fazer o download.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">Posso parcelar?</div>
+    <div class="faq-a">Sim. A plataforma Kiwify aceita cartão de crédito e oferece parcelamento. As condições são exibidas no momento do checkout.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">O e-book é tendencioso?</div>
+    <div class="faq-a">Não. Cada e-book apresenta o outro lado da disputa — com dados, fontes e diferenciação clara entre acusação, investigação e condenação. O leitor tira as próprias conclusões.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">Em qual formato vem o e-book?</div>
+    <div class="faq-a">O arquivo é entregue em formato .docx (Word), compatível com Word, Google Docs, LibreOffice e apps de leitura em celular e tablet.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">Posso comprar os dois e-books?</div>
+    <div class="faq-a">Sim. Basta clicar nos dois botões de compra — cada e-book tem um link separado na Kiwify e é comprado individualmente.</div>
+  </div>
+</div>
+
+<!-- CTA FINAL -->
+<div class="cta-final">
+  <div class="cta-final-inner">
+    <div class="cta-label">Oferta por tempo limitado</div>
+    <div class="cta-title">Conheça os fatos.<br>Compare os lados.</div>
+    <div class="cta-sub">De R$ 49,90 por apenas <strong style="color:#fff;">R$ 19,99</strong> — acesso imediato após o pagamento.</div>
+    <div class="cta-btns">
+      <a class="b-red" href="https://pay.kiwify.com.br/7mGVTH5" target="_blank">E-book Bolsonaro — R$ 19,99</a>
+      <a class="b-green" href="https://pay.kiwify.com.br/sqToQjX" target="_blank">E-book Lula/PT — R$ 19,99</a>
+    </div>
+    <div class="cta-note">Garantia de 7 dias • Acesso imediato • Plataforma segura Kiwify</div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <p><strong>Aviso importante:</strong> Este material é baseado em decisões judiciais, dados oficiais e jornalismo verificado. Acusação não é condenação. O objetivo é informar, não promover nenhum partido ou candidato.<br><br>
+  Vendas processadas com segurança pela plataforma <strong>Kiwify</strong>. Garantia de reembolso de 7 dias.</p>
+</div>
+
+</body>
+</html>
